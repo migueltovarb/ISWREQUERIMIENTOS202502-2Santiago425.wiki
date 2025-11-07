@@ -31,19 +31,7 @@ Sistema -->|Confirmaciones; recordatorios| Asistente
 - **Reportes y analítica:** inscripciones, asistencia, cumplimiento, exportación **CSV/PDF**.
 - **Gestión de usuarios y roles:** administrador, organizador, validador, asistente.
 - **Auditoría básica:** registro de altas/bajas/cambios relevantes.
-flowchart LR
-
-Usuario -->|Crea, edita, publica y cancela eventos| Sistema((Plataforma de Registro y Control de Eventos))
-Usuario -->|Realiza inscripción; llena formulario; entra a lista de espera| Sistema
-Usuario -->|Recibe código QR; valida entrada y salida| Sistema
-Usuario -->|Consulta aforo en tiempo real; recibe alertas| Sistema
-Sistema -->|Envía confirmaciones, recordatorios y avisos| Usuario
-Sistema -->|Genera reportes: inscripciones, asistencia, CSV/PDF| Usuario
-Administrador -->|Gestiona usuarios y roles| Sistema
-Sistema -->|Registra auditoría: altas, bajas, cambios| Administrador
-
-
-
+<img width="921" height="592" alt="image" src="https://github.com/user-attachments/assets/182a9ba4-be80-4cdc-bdb0-3336e916dcb9" />
 
 
 ## 2.3 Clases de usuarios y características
