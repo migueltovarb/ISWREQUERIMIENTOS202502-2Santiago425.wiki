@@ -17,3 +17,15 @@ Desarrollar una plataforma digital que permita gestionar, supervisar y organizar
 - Permitir comentarios para mejorar la comunicación entre los participantes.
 - Aplicar filtros de búsqueda por estado, responsable o fecha.
 - Gestionar usuarios, roles y permisos dentro del sistema.
+##  Autor
+
+*Santiago Alejandro Campoverde Obando*  
+EMAIL: santiago.campoverde@campusucc.edu.co
+
+---
+
+##  Información del Curso
+
+*Materia:* Ingeniería de Requisitos   
+*Proyecto:* registro y control de eventos
+*Institución:* universidad cooperativa de Colombia
