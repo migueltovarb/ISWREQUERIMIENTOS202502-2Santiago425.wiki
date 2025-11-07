@@ -32,54 +32,32 @@ Sistema -->|Confirmaciones; recordatorios| Asistente
 - **Gestión de usuarios y roles:** administrador, organizador, validador, asistente.
 - **Auditoría básica:** registro de altas/bajas/cambios relevantes.
 flowchart TD
+    S["Sistema de Gestión de Eventes"]:::root
 
-A([Inicio])
+    S --> M1["Gestión de eventos"]
+    S --> M2["Inscripciones"]
+    S --> M3["Control de acceso con QR"]
+    S --> M4["Monitoreo de aforo"]
+    S --> M5["Comunicación"]
+    S --> M6["Reportes y analítica"]
+    S --> M7["Gestión de usuarios y roles"]
+    S --> M8["Auditoría básica"]
 
-A --> B[Gestión de eventos]
-B --> B1[Crear evento]
-B --> B2[Editar evento]
-B --> B3[Publicar evento]
-B --> B4[Cancelar evento]
+    M1 --> F1["Crear, editar, publicar, cancelar<br>(título, lugar, fechas, aforo...)"]
+    M2 --> F2["Formulario + validación"]
+    M2 --> F3["Cupos y lista de espera"]
+    M3 --> F4["QR único por asistente"]
+    M3 --> F5["Validar entrada/salida"]
+    M4 --> F6["Conteo en tiempo real"]
+    M4 --> F7["Alertas por umbrales"]
+    M5 --> F8["Confirmaciones y recordatorios"]
+    M5 --> F9["Avisos de cambios"]
+    M6 --> F10["Inscripciones, asistencia"]
+    M6 --> F11["Exportar a CSV/PDF"]
+    M7 --> F12["Roles: Admin, Organizador,<br>Validador, Asistente"]
+    M8 --> F13["Registro de altas, bajas, cambios"]
 
-A --> C[Inscripciones]
-C --> C1[Formulario de registro]
-C --> C2[Validación de datos]
-C --> C3[Cupos y lista de espera]
-
-A --> D[Control de acceso con QR]
-D --> D1[Generar código QR]
-D --> D2[Validar entrada]
-D --> D3[Registrar salida]
-
-A --> E[Monitoreo de aforo]
-E --> E1[Conteo en tiempo real]
-E --> E2[Alertas por umbrales]
-
-A --> F[Comunicación]
-F --> F1[Confirmaciones]
-F --> F2[Recordatorios]
-F --> F3[Avisos de cambios]
-
-A --> G[Reportes y analítica]
-G --> G1[Reporte de inscripciones]
-G --> G2[Reporte de asistencia]
-G --> G3[Exportar CSV/PDF]
-
-A --> H[Gestión de usuarios y roles]
-H --> H1[Administrador]
-H --> H2[Organizador]
-H --> H3[Validador]
-H --> H4[Asistente]
-
-A --> I[Auditoría]
-I --> I1[Registro de altas]
-I --> I2[Registro de bajas]
-I --> I3[Registro de cambios]
-
-I --> Z([Fin])
-
-
-
+    classDef root fill:#0D4A6B,stroke:#000,color:white,font-weight:bold;
 
 ## 2.3 Clases de usuarios y características
 
