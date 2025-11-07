@@ -1,72 +1,19 @@
-# 4. Características del sistema
+## Autenticación y Sesiones
 
-El sistema de Registro y Control de Eventos está diseñado para facilitar la gestión completa de los eventos dentro de la organización, permitiendo su creación, seguimiento, notificación, visualización y cierre.  
-A continuación, se muestran las funciones agrupadas según su categoría, siguiendo una estructura clara y organizada.
-
----
-
-## 4.1 Funciones del sistema
-
-### 4.1.1 Creación de eventos
-
-| Código            | Título                            |
-|-------------------|-----------------------------------|
-| [HU_001](HU_001)  | Creación de eventos               |
-| [HU_002](HU_002)  | Asignación de responsables        |
-| [HU_003](HU_003)  | Definición de fecha del evento    |
-| [HU_004](HU_004)  | Visualización inicial del evento  |
-| [HU_005](HU_005)  | Actualización de eventos          |
-
----
-
-### 4.1.2 Notificación de eventos
-
-| Código            | Título                             |
-|-------------------|-------------------------------------|
-| [HU_006](HU_006)  | Notificación de eventos nuevos      |
-| [HU_007](HU_007)  | Notificación por comentarios        |
-| [HU_009](HU_009)  | Calendario de eventos               |
-| [HU_010](HU_010)  | Generación de reportes              |
-
----
-
-### 4.1.3 Visualización de eventos
-
-| Código            | Título                          |
-|-------------------|----------------------------------|
-| [HU_011](HU_011)  | Vista general de eventos         |
-| [HU_012](HU_012)  | Filtrado de eventos              |
-| [HU_013](HU_013)  | Reasignación de eventos          |
-| [HU_014](HU_014)  | Finalización de eventos          |
-| [HU_015](HU_015)  | Gestión de usuarios y permisos   |
-
----
-
-### 4.1.4 Archivos asociados a eventos
-
-| Código            | Título                |
-|-------------------|-----------------------|
-| [HU_008](HU_008)  | Adjuntar archivos     |
-
----
-
-## 4.2 Requisitos funcionales
-
-| Código | Título                                |
-|-------:|----------------------------------------|
-| RF01   | Crear eventos                          |
-| RF02   | Asignar responsables del evento        |
-| RF03   | Definir fecha y hora del evento        |
-| RF04   | Visualizar lista de eventos            |
-| RF05   | Actualizar eventos                     |
-| RF06   | Enviar notificaciones                  |
-| RF07   | Agregar comentarios                    |
-| RF08   | Adjuntar archivos al evento            |
-| RF09   | Mostrar calendario de eventos          |
-| RF010  | Generar reportes                       |
-| RF011  | Resumen general de eventos             |
-| RF012  | Filtrar eventos por estado/fecha/rol   |
-| RF013  | Reasignar eventos                      |
-| RF014  | Finalizar eventos                      |
-| RF015  | Administrar usuarios y permisos        |
-
+| RQ | ID | Título | Enlace |
+|-------|----|--------|--------|
+ | HU-01 | Creación de eventos | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/1) |
+ | HU-02 | Asignación de responsables | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/2) |
+ | HU-03 | Definición de fecha y hora del evento | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/3) |
+ | HU-04 | Visualización inicial del evento | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/4) |
+ | HU-05 | Actualización de eventos | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/5) |
+ | HU-06 | Notificación de nuevos eventos | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/6) |
+ | HU-07 | Comentarios en eventos | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/7) |
+ | HU-08 | Adjuntar archivos al evento | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/8) |
+ | HU-09 | Visualización del calendario de eventos | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/9) |
+ | HU-10 | Generación de reportes de eventos | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/10) |
+ | HU-11 | Vista general de los eventos| [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/11) |
+ | HU-12 | Filtrado de eventos | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/12) |
+ | HU-13 | Reasignación de eventos | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/13) |
+ | HU-14| Finalización de eventos | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/14) |
+ | HU-15 | Gestión de usuarios y permisos | [Ver Issue](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2Santiago425/issues/15)|
