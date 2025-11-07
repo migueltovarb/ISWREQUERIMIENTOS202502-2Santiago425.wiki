@@ -1,70 +1,57 @@
 # 3. Requisitos de interfaz externa
 
-Esta sección describe las interfaces necesarias para que la plataforma pueda interactuar con los usuarios, el hardware disponible, otros sistemas de software y los medios de comunicación utilizados para la transmisión de datos.
-
 ---
 
 ## 3.1 Interfaces de usuario
 
-La Plataforma de Registro y Control de Eventos contará con una **interfaz web responsiva**, diseñada para funcionar correctamente en computadoras, tablets y dispositivos móviles.
+La interfaz de usuario está diseñada para que cualquier persona pueda utilizar la plataforma sin necesidad de conocimientos avanzados.  
+El sistema debe permitir a los usuarios registrar eventos, consultar información, ver notificaciones y acceder a todos los módulos de manera clara.
 
-### Elementos principales de la interfaz:
-- Página de **inicio de sesión** con roles diferenciados (Administrador, Organizador, Validador, Asistente).
-- Panel de **administrador**, donde se gestionan usuarios, roles y configuraciones globales.
-- Panel de **organizador**, con funciones para crear eventos, editar información, gestionar aforos, revisar inscripciones y generar reportes.
-- Vista para **asistentes**, donde pueden inscribirse, descargar su código QR y consultar información del evento.
-- Interfaz para **validadores**, optimizada para escaneo rápido de códigos QR.
-- Tablas dinámicas, formularios validados, barras de navegación y mensajes emergentes (alertas/confirmaciones).
-- Diseño responsivo para uso fluido en dispositivos móviles durante escaneos o consultas rápidas.
+La plataforma mostrará una vista principal donde se puedan visualizar los eventos creados, sus fechas, responsables y estado actual.  
+También incluirá botones y paneles que faciliten la navegación entre las diferentes funciones.
+
+**Vista principal del sistema:**
+
+![Interfaz principal](RUTA_DE_TU_IMAGEN)
+
+> *Reemplaza `RUTA_DE_TU_IMAGEN` con la imagen subida en tu repositorio.*
 
 ---
 
 ## 3.2 Interfaces de hardware
 
-El sistema se utilizará en diferentes tipos de dispositivos, todos con conexión a internet:
+Para asegurar el acceso desde diferentes tipos de dispositivos, el sistema deberá funcionar correctamente en:
 
-- **Computadores de escritorio y laptops**, utilizados principalmente por administradores y organizadores.
-- **Tablets o celulares**, utilizados principalmente por validadores para escanear códigos QR en la entrada/salida del evento.
-- **Dispositivos móviles de asistentes**, para mostrar el código QR al momento del registro.
+- **Computadores de escritorio y portátiles** conectados a Internet.
+- **Dispositivos móviles** como celulares y tabletas.
+- Sistemas operativos modernos como **Windows 10/11**, **Linux**, **Android** o **iOS**.
+- No se requiere hardware especializado; basta con que el usuario tenga un **navegador actualizado** (Chrome, Edge o Firefox).
 
-### Requisitos de hardware:
-- Cámara funcional (para validadores).
-- Dispositivo capaz de ejecutar un navegador moderno.
-- Conexión a internet estable durante los eventos.
+Este enfoque garantiza que la plataforma esté disponible para cualquier usuario, ya sea en el trabajo, desde casa o desde un dispositivo móvil.
 
 ---
 
 ## 3.3 Interfaces de software
 
-El sistema requiere interacción con diferentes componentes de software:
+El sistema debe interactuar con distintos componentes de software para funcionar de manera adecuada.  
+Entre las interfaces necesarias se encuentran:
 
-- **Sistema operativo:** Windows, Linux, Android, iOS (dependiendo del dispositivo).
-- **Navegadores compatibles:** Google Chrome, Microsoft Edge, Firefox (versiones actualizadas).
-- **Backend:** Python con Django.
-- **Base de datos:** SQL (MySQL / PostgreSQL / SQLite según despliegue).
-- **API REST interna**, utilizada para:
-  - Validación de QR.
-  - Registro de accesos.
-  - Consulta de aforo en tiempo real.
-  - Obtención de listas de inscritos.
-- **Servicios de correo / notificaciones** para enviar:
-  - Confirmaciones de inscripción.
-  - Recordatorios.
-  - Cambios en el evento.
+- **Base de datos SQL**, donde se almacenará la información de los eventos, usuarios y registros.
+- **APIs REST**, utilizadas para comunicar el frontend con el backend de forma rápida y segura.
+- Compatibilidad con navegadores modernos para asegurar una correcta visualización.
+- Integración con herramientas de autenticación que garanticen seguridad en la sesión.
+
+Estas interfaces permiten que el sistema mantenga un buen rendimiento y una comunicación estable entre sus módulos.
 
 ---
 
 ## 3.4 Interfaces de comunicación
 
-La plataforma utiliza medios de comunicación seguros para intercambio de información:
+Para garantizar la protección de los datos y una comunicación confiable, la plataforma utilizará:
 
-- **Protocolo HTTPS** para garantizar seguridad en la transmisión de datos.
-- **Cifrado TLS/SSL** entre cliente y servidor.
-- **Validación en tiempo real** mediante peticiones API para control de acceso y aforo.
-- **Notificaciones por correo electrónico**, enviadas a través de un servicio SMTP o API de terceros.
-- **Logs del sistema** para registrar accesos, escaneos, inscripciones y actividades administrativas.
-- **Comunicación interna** entre módulos mediante el framework Django (ORM, middleware, servicios).
+- **Protocolo HTTPS**, que cifra la información enviada entre el servidor y el usuario.
+- Envío de **notificaciones por correo electrónico** o por el sistema interno cuando se cree un evento, se modifique o esté próximo a vencer.
+- Mensajes internos dentro de la plataforma que permitan una comunicación clara entre administradores y usuarios.
 
----
-
+Estas interfaces aseguran que la información se transmita de forma segura y que los usuarios estén siempre informados de los cambios importantes en sus eventos.
 
