@@ -31,6 +31,50 @@ Sistema -->|Confirmaciones; recordatorios| Asistente
 - **Reportes y analítica:** inscripciones, asistencia, cumplimiento, exportación **CSV/PDF**.
 - **Gestión de usuarios y roles:** administrador, organizador, validador, asistente.
 - **Auditoría básica:** registro de altas/bajas/cambios relevantes.
+flowchart TD
+
+A[Inicio] --> B[Gestión de eventos]
+B --> B1[Crear evento]
+B --> B2[Editar evento]
+B --> B3[Publicar evento]
+B --> B4[Cancelar evento]
+
+A --> C[Inscripciones]
+C --> C1[Formulario de registro]
+C --> C2[Validaciones]
+C --> C3[Cupos y lista de espera]
+
+A --> D[Control de acceso con QR]
+D --> D1[Generar código QR único]
+D --> D2[Validar entrada]
+D --> D3[Validar salida]
+
+A --> E[Monitoreo de aforo]
+E --> E1[Conteo en tiempo real]
+E --> E2[Alertas por umbrales]
+
+A --> F[Comunicación]
+F --> F1[Confirmaciones]
+F --> F2[Recordatorios]
+F --> F3[Avisos de cambios]
+
+A --> G[Reportes y analítica]
+G --> G1[Reporte de inscripciones]
+G --> G2[Reporte de asistencia]
+G --> G3[Exportar CSV/PDF]
+
+A --> H[Gestión de usuarios y roles]
+H --> H1[Administrador]
+H --> H2[Organizador]
+H --> H3[Validador]
+H --> H4[Asistente]
+
+A --> I[Auditoría]
+I --> I1[Registro de altas]
+I --> I2[Registro de bajas]
+I --> I3[Registro de cambios]
+
+I --> Z[Fin]
 
 ---
 
