@@ -12,9 +12,9 @@ También incluirá botones y paneles que faciliten la navegación entre las dife
 
 **Vista principal del sistema:**
 
-![Interfaz principal](RUTA_DE_TU_IMAGEN)
+aqui va mi imagen no olvidarme 
 
-> *Reemplaza `RUTA_DE_TU_IMAGEN` con la imagen subida en tu repositorio.*
+*aqui.*
 
 ---
 
