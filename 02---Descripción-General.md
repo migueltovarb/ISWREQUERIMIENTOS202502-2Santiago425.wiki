@@ -31,67 +31,18 @@ Sistema -->|Confirmaciones; recordatorios| Asistente
 - **Reportes y analítica:** inscripciones, asistencia, cumplimiento, exportación **CSV/PDF**.
 - **Gestión de usuarios y roles:** administrador, organizador, validador, asistente.
 - **Auditoría básica:** registro de altas/bajas/cambios relevantes.
-flowchart TD
+flowchart LR
 
-%% ===== ESTILOS =====
-classDef categoria fill:#CCE5FF,stroke:#005BBB,color:#002B4C,font-weight:bold;
-classDef proceso fill:#F5F5F5,stroke:#555,color:#000;
-classDef inicio fill:#D6F5FF,stroke:#0099CC,color:#003344,font-weight:bold;
-classDef final fill:#D4F8D4,stroke:#2E8B57,color:#1B4D3E,font-weight:bold;
+Usuario -->|Crea, edita, publica y cancela eventos| Sistema((Plataforma de Registro y Control de Eventos))
+Usuario -->|Realiza inscripción; llena formulario; entra a lista de espera| Sistema
+Usuario -->|Recibe código QR; valida entrada y salida| Sistema
+Usuario -->|Consulta aforo en tiempo real; recibe alertas| Sistema
+Sistema -->|Envía confirmaciones, recordatorios y avisos| Usuario
+Sistema -->|Genera reportes: inscripciones, asistencia, CSV/PDF| Usuario
+Administrador -->|Gestiona usuarios y roles| Sistema
+Sistema -->|Registra auditoría: altas, bajas, cambios| Administrador
 
-%% ===== NODO INICIAL =====
-A([Inicio]):::inicio
 
-%% ===== GESTIÓN DE EVENTOS =====
-A --> B[Gestión de eventos]:::categoria
-B --> B1[Crear/editar eventos]:::proceso
-B --> B2[Publicar/cancelar]:::proceso
-B --> B3[Configurar aforo y responsable]:::proceso
-
-%% ===== INSCRIPCIONES =====
-A --> C[Inscripciones]:::categoria
-C --> C1[Formulario de registro]:::proceso
-C --> C2[Validaciones obligatorias]:::proceso
-C --> C3[Cupos limitados y lista de espera]:::proceso
-
-%% ===== CONTROL QR =====
-A --> D[Control de acceso con QR]:::categoria
-D --> D1[Generar código QR único]:::proceso
-D --> D2[Validar entrada]:::proceso
-D --> D3[Validar salida]:::proceso
-
-%% ===== MONITOREO DE AFORO =====
-A --> E[Monitoreo de aforo]:::categoria
-E --> E1[Conteo en tiempo real]:::proceso
-E --> E2[Alertas por umbral]:::proceso
-
-%% ===== COMUNICACIÓN =====
-A --> F[Comunicación]:::categoria
-F --> F1[Confirmaciones]:::proceso
-F --> F2[Recordatorios]:::proceso
-F --> F3[Avisos de cambios]:::proceso
-
-%% ===== REPORTES =====
-A --> G[Reportes y analítica]:::categoria
-G --> G1[Reporte de inscripciones]:::proceso
-G --> G2[Reporte de asistencia]:::proceso
-G --> G3[Exportar CSV/PDF]:::proceso
-
-%% ===== USUARIOS =====
-A --> H[Gestión de usuarios y roles]:::categoria
-H --> H1[Administrador]:::proceso
-H --> H2[Organizador]:::proceso
-H --> H3[Validador]:::proceso
-H --> H4[Asistente]:::proceso
-
-%% ===== AUDITORÍA =====
-A --> I[Auditoría básica]:::categoria
-I --> I1[Registro de altas]:::proceso
-I --> I2[Registro de bajas]:::proceso
-I --> I3[Registro de cambios]:::proceso
-
-%% ===== FIN =====
-I --> Z([Fin]):::final
 
 
 
