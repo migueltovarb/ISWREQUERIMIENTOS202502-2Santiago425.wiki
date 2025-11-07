@@ -8,6 +8,7 @@ ________________________________________
 
 1.2 Convenciones del documento
 Los requisitos se numerarán de la siguiente manera para facilitar su referencia:
+
 •	Requisitos Funcionales: RF_00X
 
 •	Requisitos No Funcionales: RNF_00X
