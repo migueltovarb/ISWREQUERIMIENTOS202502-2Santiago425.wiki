@@ -31,7 +31,8 @@ Sistema -->|Confirmaciones; recordatorios| Asistente
 - **Reportes y analítica:** inscripciones, asistencia, cumplimiento, exportación **CSV/PDF**.
 - **Gestión de usuarios y roles:** administrador, organizador, validador, asistente.
 - **Auditoría básica:** registro de altas/bajas/cambios relevantes.
-![Diagrama de flujo](A_flowchart_diagram_illustrates_product_functions_.png)
+![Diagrama de flujo](https://raw.githubusercontent.com/USUARIO/REPO/main/RUTA/A_flowchart_diagram_illustrates_product_functions_.png)
+
 
 ## 2.3 Clases de usuarios y características
 
