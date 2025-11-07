@@ -32,46 +32,67 @@ Sistema -->|Confirmaciones; recordatorios| Asistente
 - **Gestión de usuarios y roles:** administrador, organizador, validador, asistente.
 - **Auditoría básica:** registro de altas/bajas/cambios relevantes.
 flowchart TD
-    %% ====== ESTILOS ======
-    classDef root fill:#F8FAFC,stroke:#1E293B,stroke-width:2px,color:#0F172A,font-weight:bold,font-size:16px;
-    classDef modulo fill:#FFFFFF,stroke:#CBD5E1,stroke-width:1.5px,color:#1E293B,font-weight:600,padding:10px,font-size:14px;
-    classDef detalle fill:#F1F5F9,stroke:#E2E8F0,stroke-width:1px,color:#475569,font-size:12px,padding:6px;
 
-    %% ====== CABECERA ======
-    ROOT["Plataforma de Registro y Control de Eventos"]:::root
+%% ===== ESTILOS =====
+classDef categoria fill:#CCE5FF,stroke:#005BBB,color:#002B4C,font-weight:bold;
+classDef proceso fill:#F5F5F5,stroke:#555,color:#000;
+classDef inicio fill:#D6F5FF,stroke:#0099CC,color:#003344,font-weight:bold;
+classDef final fill:#D4F8D4,stroke:#2E8B57,color:#1B4D3E,font-weight:bold;
 
-    %% ====== MÓDULOS PRINCIPALES (alineados verticalmente para estilo dashboard) ======
-    M1["Gestión de eventos"]:::modulo
-    M2["Inscripciones"]:::modulo
-    M3["Control de acceso con QR"]:::modulo
-    M4["Monitoreo de aforo"]:::modulo
-    M5["Comunicación"]:::modulo
-    M6["Reportes y analítica"]:::modulo
-    M7["Gestión de usuarios y roles"]:::modulo
-    M8["Auditoría básica"]:::modulo
+%% ===== NODO INICIAL =====
+A([Inicio]):::inicio
 
-    %% ====== CONEXIÓN DESDE RAÍZ (sin flechas para estilo estático) ======
-    ROOT --- M1
-    ROOT --- M2
-    ROOT --- M3
-    ROOT --- M4
-    ROOT --- M5
-    ROOT --- M6
-    ROOT --- M7
-    ROOT --- M8
+%% ===== GESTIÓN DE EVENTOS =====
+A --> B[Gestión de eventos]:::categoria
+B --> B1[Crear/editar eventos]:::proceso
+B --> B2[Publicar/cancelar]:::proceso
+B --> B3[Configurar aforo y responsable]:::proceso
 
-    %% ====== DETALLES (subfunciones) ======
-    M1 --> D1["• Crear, editar, publicar, cancelar<br/>• Título, lugar, fechas, aforo, responsable"]:::detalle
-    M2 --> D2["• Formulario con validación<br/>• Cupos limitados + lista de espera"]:::detalle
-    M3 --> D3["• Código QR único por asistente<br/>• Validación de entrada/salida"]:::detalle
-    M4 --> D4["• Conteo en tiempo real<br/>• Alertas por umbrales configurables"]:::detalle
-    M5 --> D5["• Confirmaciones automáticas<br/>• Recordatorios y avisos de cambio"]:::detalle
-    M6 --> D6["• Informes: inscripciones, asistencia<br/>• Exportar a CSV / PDF"]:::detalle
-    M7 --> D7["• Roles: Administrador, Organizador<br/>• Validador, Asistente"]:::detalle
-    M8 --> D8["• Registro de altas, bajas<br/>• Historial de cambios relevantes"]:::detalle
+%% ===== INSCRIPCIONES =====
+A --> C[Inscripciones]:::categoria
+C --> C1[Formulario de registro]:::proceso
+C --> C2[Validaciones obligatorias]:::proceso
+C --> C3[Cupos limitados y lista de espera]:::proceso
 
-    %% ====== ESTILO VISUAL: sin flechas en detalles (solo conexión visual) ======
-    linkStyle default stroke:#94A3B8,stroke-width:1px,fill:none;
+%% ===== CONTROL QR =====
+A --> D[Control de acceso con QR]:::categoria
+D --> D1[Generar código QR único]:::proceso
+D --> D2[Validar entrada]:::proceso
+D --> D3[Validar salida]:::proceso
+
+%% ===== MONITOREO DE AFORO =====
+A --> E[Monitoreo de aforo]:::categoria
+E --> E1[Conteo en tiempo real]:::proceso
+E --> E2[Alertas por umbral]:::proceso
+
+%% ===== COMUNICACIÓN =====
+A --> F[Comunicación]:::categoria
+F --> F1[Confirmaciones]:::proceso
+F --> F2[Recordatorios]:::proceso
+F --> F3[Avisos de cambios]:::proceso
+
+%% ===== REPORTES =====
+A --> G[Reportes y analítica]:::categoria
+G --> G1[Reporte de inscripciones]:::proceso
+G --> G2[Reporte de asistencia]:::proceso
+G --> G3[Exportar CSV/PDF]:::proceso
+
+%% ===== USUARIOS =====
+A --> H[Gestión de usuarios y roles]:::categoria
+H --> H1[Administrador]:::proceso
+H --> H2[Organizador]:::proceso
+H --> H3[Validador]:::proceso
+H --> H4[Asistente]:::proceso
+
+%% ===== AUDITORÍA =====
+A --> I[Auditoría básica]:::categoria
+I --> I1[Registro de altas]:::proceso
+I --> I2[Registro de bajas]:::proceso
+I --> I3[Registro de cambios]:::proceso
+
+%% ===== FIN =====
+I --> Z([Fin]):::final
+
 
 
 ## 2.3 Clases de usuarios y características
