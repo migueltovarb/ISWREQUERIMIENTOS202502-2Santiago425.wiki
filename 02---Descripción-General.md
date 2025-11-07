@@ -1,115 +1,91 @@
 # 2. Descripción
 
-La siguiente sección describe el sistema desde un punto de vista general, explicando su contexto, sus funciones principales, los tipos de usuarios involucrados, el entorno en el cual opera y las restricciones que influyen en su diseño. Su propósito es ofrecer una comprensión global del software antes de entrar en detalles técnicos.
+Esta sección presenta una visión integral de la **Plataforma de Registro y Control de Eventos**, definiendo su contexto, funciones, actores, entorno de operación, restricciones, documentación prevista y supuestos de funcionamiento.
 
 ---
 
 ## 2.1 Perspectiva del producto
 
-El sistema de gestión de tareas se concibe como una herramienta diseñada para facilitar el registro, seguimiento y control de las actividades realizadas en la organización. Su objetivo principal es mejorar la organización personal, optimizar la gestión del tiempo y permitir que cada usuario mantenga un control claro sobre sus responsabilidades y fechas límite.
-
-El sistema centraliza toda la información de las tareas, permitiendo registrar nuevas actividades, consultar pendientes, actualizar estados y recibir recordatorios. También proporciona a administradores y gerencia una visión clara del progreso general del trabajo.
+La plataforma se concibe como un sistema web centralizado que permite a los **organizadores** crear y administrar eventos, a los **asistentes** inscribirse y acceder mediante **códigos QR**, y a los **validadores** controlar entradas/salidas y **aforo en tiempo real**. Provee tableros de seguimiento y **reportes** para la **administración**.
 
 ### Diagrama de contexto del sistema
-
 ~~~mermaid
-flowchart TB
-
-A[Empleados] -->|Registra tareas y las modifica| S((Software Gestión de Tareas))
-S -->|Entrega información de tareas| A
-
-R[Reportes] -->|Envío de reportes periódicos| S
-R -->|Entrega fechas límite y estados| S
-
-G[Gerencia] -->|Solicita reportes de tareas| S
-S -->|Envía informes consolidados| G
-
-AD[Administrador] -->|Asigna tareas / Establece fechas| S
-AD -->|Solicita datos / Verifica registros| S
-S -->|Entrega información actualizada| AD
+flowchart LR
+Organizador -->|Crea/edita eventos; consulta reportes| Sistema((Plataforma de Registro y Control de Eventos))
+Asistente -->|Inscripción; recibe QR; consulta info| Sistema
+Validador -->|Escanea QR; registra entrada/salida| Sistema
+Administración -->|Supervisa; gestiona usuarios/roles| Sistema
+Sistema -->|Notificaciones; reportes; métricas| Organizador
+Sistema -->|Confirmaciones; recordatorios| Asistente
 ~~~
 
 ---
 
 ## 2.2 Funciones del producto
 
-El sistema ofrece un conjunto de funciones orientadas a facilitar la gestión y el control de tareas por parte de empleados, administradores y supervisores:
-
-- Registro de tareas con su descripción, fecha límite y usuario responsable.
-- Actualización del estado de las tareas (pendiente, en progreso, finalizada).
-- Modificación de tareas previamente registradas.
-- Eliminación o archivado de tareas.
-- Visualización clara del listado de tareas asignadas a cada usuario.
-- Visualización del progreso individual y general.
-- Generación de reportes de actividades completadas, en progreso o pendientes.
-- Organización de tareas por prioridad, usuario o fecha límite.
-- Acceso rápido a las tareas urgentes o atrasadas.
-- Consulta del historial de tareas realizadas.
-- Notificaciones de próximas fechas límite.
+- **Gestión de eventos:** crear, editar, publicar y cancelar eventos (título, descripción, fechas/horarios, lugar, aforo, responsable).
+- **Inscripciones:** formularios de registro con validaciones, cupos limitados y listas de espera.
+- **Control de acceso con QR:** generación de código único por asistente; validación de entrada/salida.
+- **Monitoreo de aforo:** conteo en tiempo real y **alertas por umbrales** configurables.
+- **Comunicación:** confirmaciones, recordatorios y avisos de cambio por correo/notificación interna.
+- **Reportes y analítica:** inscripciones, asistencia, cumplimiento, exportación **CSV/PDF**.
+- **Gestión de usuarios y roles:** administrador, organizador, validador, asistente.
+- **Auditoría básica:** registro de altas/bajas/cambios relevantes.
 
 ---
 
-## 2.3 Clases de Usuarios y Características
+## 2.3 Clases de usuarios y características
 
-El sistema contempla diferentes tipos de usuarios, cada uno con funciones específicas dentro de la plataforma:
-
-| Actor            | Características / Funciones                                                                 |
-|------------------|----------------------------------------------------------------------------------------------|
-| Empleados        | Crear nuevas tareas, modificarlas y actualizar su estado.                                    |
-| Sistema          | Genera, almacena y organiza información de tareas; actualiza estados automáticamente.        |
-| Administradores  | Supervisan la plataforma, asignan tareas y verifican el cumplimiento.                         |
-| Gerencia         | Solicita reportes y consulta indicadores de progreso general.                                 |
+| **Actor**          | **Características / Funciones principales**                                                                 |
+|--------------------|-------------------------------------------------------------------------------------------------------------|
+| **Administrador**  | Gestiona usuarios/roles, configura parámetros globales, atiende incidencias y revisa auditoría.            |
+| **Organizador**    | Crea/edita eventos, define aforo y horarios, consulta inscripciones, descarga reportes, envía avisos.      |
+| **Validador**      | Escanea QR, registra **entrada/salida**, observa aforo en tiempo real, reporta incidencias en acceso.      |
+| **Asistente**      | Se inscribe al evento, recibe su **QR**, consulta detalles y notificaciones, gestiona su asistencia.       |
+| **Sistema**        | Genera QR, valida accesos, envía notificaciones, calcula métricas y produce reportes.                      |
 
 ---
 
-## 2.4 Entorno Operativo
+## 2.4 Entorno operativo
 
-El sistema está diseñado para operar en múltiples dispositivos, garantizando su accesibilidad:
-
-| Hardware            | Sistema                                                                                       |
-|---------------------|-----------------------------------------------------------------------------------------------|
-| Ordenador personal  | Windows 10/11 (Google Chrome o Microsoft Edge actualizados), Linux                           |
-| Portátiles          | Windows 10/11 (Google Chrome o Microsoft Edge actualizados), Linux                           |
-| Móviles             | Navegador Web Google Chrome o Microsoft Edge (últimas versiones)                              |
-
-El sistema funciona completamente desde un navegador moderno, sin instalaciones adicionales.
+| **Hardware**            | **Sistema / Software**                                                                                         |
+|-------------------------|-----------------------------------------------------------------------------------------------------------------|
+| **PC / Portátil**       | Windows 10/11 o Linux; navegador actualizado (**Chrome/Edge/Firefox**).                                        |
+| **Dispositivo móvil**   | Android/iOS con navegador moderno y **cámara** funcional para lectura de QR.                                   |
+| **Tablet**              | Acceso web responsivo con las mismas capacidades de validación e interfaz.                                     |
+| **Servidor (backend)**  | Entorno Linux o equivalente con soporte para **Python/Django**, **Base de datos SQL** y **TLS (HTTPS)**.       |
 
 ---
 
 ## 2.5 Restricciones de diseño
 
-El diseño del sistema debe cumplir con las siguientes restricciones técnicas:
-
-- Utilizar Python como lenguaje principal.
-- Utilizar Django como framework principal del backend.
-- Utilizar SQL como base de datos.
-- Implementar diseño responsivo para móviles.
-- El acceso debe realizarse desde navegadores actualizados.
-- Cumplir estándares básicos de seguridad y accesibilidad.
+- **Tecnologías objetivo:** Python (**Django**) para backend; HTML/CSS/JS para frontend; **SQL** como base de datos.
+- **Web-first:** operación 100% vía navegador; **UI responsiva** (móvil/desktop).
+- **Seguridad:** transporte **HTTPS**, gestión de sesiones, roles/permisos; registro de eventos críticos (auditoría básica).
+- **Compatibilidad:** navegadores modernos (últimas dos versiones).
+- **Exportación:** reportes descargables en **CSV** y **PDF**.
+- **Escalabilidad razonable:** soporte para picos de consulta y validación de accesos en tiempo real durante eventos.
 
 ---
 
-## 2.6 Documentación para el Usuario
+## 2.6 Documentación para el usuario
 
-El sistema contará con documentación de apoyo:
-
-- Manual de usuario básico.
-- Guía rápida de referencia.
-- Tutoriales de uso inicial en video.
-- Sección de preguntas frecuentes (FAQ).
+- **Manual de usuario (organizadores/validadores/asistentes)** con flujos paso a paso.
+- **Guía rápida** de creación de eventos, inscripción y validación de QR.
+- **Tutoriales breves** (capturas o video) para tareas frecuentes.
+- **FAQ** con resolución de incidencias comunes (QR inválido, recuperación de confirmación, cambio de horario, etc.).
 
 ---
 
 ## 2.7 Supuestos y dependencias
 
-Para garantizar el buen funcionamiento del sistema, se establecen los siguientes supuestos:
-
-- Los usuarios cuentan con dispositivos compatibles con el sistema.
-- Las actualizaciones del sistema serán compatibles con navegadores modernos.
-- El sistema de inicio de sesión funcionará correctamente.
-- Los usuarios disponen de conexión estable a internet.
-- El servidor que aloja la plataforma estará disponible permanentemente.
-- La base de datos operará sin interrupciones críticas.
+- Los usuarios disponen de **conexión a Internet** estable durante inscripciones y validaciones.
+- Los validadores cuentan con **cámara** funcional (móvil o webcam) para escanear QR.
+- La organización provee un **servidor** con certificado TLS válido y **base de datos** operativa.
+- Los organizadores mantienen actualizada la información (cupos, horarios, ubicaciones).
+- Los navegadores de los usuarios están **actualizados** para garantizar compatibilidad y seguridad.
+- Dependencias externas: servicio de **correo**/notificaciones y librería de **códigos QR** integradas correctamente.
 
 ---
+
 
