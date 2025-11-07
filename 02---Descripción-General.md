@@ -32,68 +32,44 @@ Sistema -->|Confirmaciones; recordatorios| Asistente
 - **Gestión de usuarios y roles:** administrador, organizador, validador, asistente.
 - **Auditoría básica:** registro de altas/bajas/cambios relevantes.
 flowchart TD
+    %% ====== ESTILOS ======
+    classDef modulo fill:#E8F4FC,stroke:#007BAA,stroke-width:2px,color:#003366,font-weight:bold;
+    classDef subfuncion fill:#F9F9F9,stroke:#666,stroke-width:1px,color:#333;
 
-%% ====== ESTILO ======
-classDef titulo fill:#DFF6FF,stroke:#008CBA,stroke-width:2px,color:#003049,font-weight:bold;
-classDef proceso fill:#ECF0F1,stroke:#555,stroke-width:1px,color:#000;
-classDef final fill:#D1FFD1,stroke:#27AE60,stroke-width:2px,color:#1B5E20,font-weight:bold;
+    %% ====== NODO RAÍZ ======
+    S["Sistema de Gestión de Eventos"]:::modulo
 
-%% ====== INICIO ======
-A([Inicio]):::titulo
+    %% ====== MÓDULOS PRINCIPALES ======
+    S --> M1[Gestión de eventos]:::modulo
+    S --> M2[Inscripciones]:::modulo
+    S --> M3[Control de acceso con QR]:::modulo
+    S --> M4[Monitoreo de aforo]:::modulo
+    S --> M5[Comunicación]:::modulo
+    S --> M6[Reportes y analítica]:::modulo
+    S --> M7[Gestión de usuarios y roles]:::modulo
+    S --> M8[Auditoría básica]:::modulo
 
-%% ====== GESTIÓN DE EVENTOS ======
-A --> B[Gestión de eventos]:::proceso
-B --> B1[Crear evento]
-B --> B2[Editar evento]
-B --> B3[Publicar evento]
-B --> B4[Cancelar evento]
-
-%% ====== INSCRIPCIONES ======
-A --> C[Inscripciones]:::proceso
-C --> C1[Formulario de registro]
-C --> C2[Validación de datos]
-C --> C3[Cupos y lista de espera]
-
-%% ====== CONTROL DE ACCESO (QR) ======
-A --> D[Control de acceso con QR]:::proceso
-D --> D1[Generar código QR único]
-D --> D2[Validar entrada]
-D --> D3[Registrar salida]
-
-%% ====== MONITOREO DE AFORO ======
-A --> E[Monitoreo de aforo]:::proceso
-E --> E1[Conteo en tiempo real]
-E --> E2[Alertas por umbrales]
-
-%% ====== COMUNICACIÓN ======
-A --> F[Comunicación]:::proceso
-F --> F1[Confirmaciones automáticas]
-F --> F2[Recordatorios programados]
-F --> F3[Avisos de cambio del evento]
-
-%% ====== REPORTES Y ANALÍTICA ======
-A --> G[Reportes y analítica]:::proceso
-G --> G1[Informe de inscripciones]
-G --> G2[Reporte de asistencia]
-G --> G3[Exportar datos CSV/PDF]
-
-%% ====== GESTIÓN DE USUARIOS ======
-A --> H[Gestión de usuarios y roles]:::proceso
-H --> H1[Administrador]
-H --> H2[Organizador]
-H --> H3[Validador]
-H --> H4[Asistente]
-
-%% ====== AUDITORÍA ======
-A --> I[Auditoría]:::proceso
-I --> I1[Registro de altas]
-I --> I2[Registro de bajas]
-I --> I3[Registro de cambios]
-
-%% ====== FIN ======
-I --> Z([Fin]):::final
-
-
+    %% ====== SUBFUNCIONES ======
+    M1 --> M1a["Crear, editar, publicar, cancelar evento\n(título, descripción, fechas, lugar, aforo, responsable)"]
+    M2 --> M2a["Formulario de registro con validación"]
+    M2 --> M2b["Cupos limitados + lista de espera"]
+    M3 --> M3a["Código QR único por asistente"]
+    M3 --> M3b["Validación de entrada y salida"]
+    M4 --> M4a["Conteo en tiempo real"]
+    M4 --> M4b["Alertas por umbrales configurables"]
+    M5 --> M5a["Confirmaciones automáticas"]
+    M5 --> M5b["Recordatorios programados"]
+    M5 --> M5c["Avisos de cambios (correo / notificación interna)"]
+    M6 --> M6a["Reporte de inscripciones y asistencia"]
+    M6 --> M6b["Cumplimiento y métricas"]
+    M6 --> M6c["Exportar a CSV / PDF"]
+    M7 --> M7a["Roles: Administrador"]
+    M7 --> M7b["Organizador"]
+    M7 --> M7c["Validador"]
+    M7 --> M7d["Asistente"]
+    M8 --> M8a["Registro de altas"]
+    M8 --> M8b["Registro de bajas"]
+    M8 --> M8c["Registro de cambios relevantes"]
 
 
 ## 2.3 Clases de usuarios y características
