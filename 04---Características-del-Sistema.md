@@ -1,68 +1,64 @@
 # 4. Características del sistema
 
----
-
-## 4.1 Creación de tareas
-
-| Código   | Título                      |
-|----------|------------------------------|
-| [HU_001](HU_001) | Creación de tareas           |
-| [HU_002](HU_002) | Asignación de tareas         |
-| [HU_003](HU_003) | Definición fecha de tareas   |
-| [HU_004](HU_004) | Visualización de tareas      |
-| [HU_005](HU_005) | Actualización de tareas      |
+El sistema de Registro y Control de Eventos está diseñado para facilitar la gestión completa de los eventos dentro de la organización, permitiendo su creación, seguimiento, notificación, visualización y cierre.  
+A continuación, se muestran las funciones agrupadas según su categoría, siguiendo una estructura clara y organizada.
 
 ---
 
-## 4.1.2 Notificación de tareas
+## 4.1 Funciones del sistema
 
-| Código   | Título                          |
-|----------|----------------------------------|
-| [HU_006](HU_006) | Notificación de tareas nuevas  |
-| [HU_007](HU_007) | Comentarios en tareas         |
-| [HU_009](HU_009) | Calendario de tareas          |
-| [HU_010](HU_010) | Generación de reportes        |
+### 4.1.1 Creación de eventos
+
+| Código | Título                       |
+|--------|------------------------------|
+| [HU_001](HU_001) | Creación de eventos |
+| [HU_002](HU_002) | Asignación de responsables |
+| [HU_003](HU_003) | Definición de fecha del evento |
+| [HU_004](HU_004) | Visualización inicial del evento |
+| [HU_005](HU_005) | Actualización de información del evento |
 
 ---
 
-## 4.1.3 Visualización de tareas
+### 4.1.2 Notificación de eventos
 
-| Código   | Título                          |
-|----------|----------------------------------|
-| [HU_011](HU_011) | Vista de tareas                |
-| [HU_012](HU_012) | Filtrado de tareas             |
-| [HU_013](HU_013) | Reasignación de tareas         |
-| [HU_014](HU_014) | Finalización de tareas         |
+| Código | Título                              |
+|--------|--------------------------------------|
+| [HU_006](HU_006) | Notificación de eventos nuevos |
+| [HU_007](HU_007) | Comentarios en eventos |
+| [HU_009](HU_009) | Calendario de eventos |
+| [HU_010](HU_010) | Generación de reportes |
+
+---
+
+### 4.1.3 Visualización de eventos
+
+| Código | Título                          |
+|--------|----------------------------------|
+| [HU_011](HU_011) | Vista general de eventos |
+| [HU_012](HU_012) | Filtrado de eventos |
+| [HU_013](HU_013) | Reasignación de eventos |
+| [HU_014](HU_014) | Finalización de eventos |
 | [HU_015](HU_015) | Gestión de usuarios y permisos |
-
----
-
-## 4.1.4 Agregar ArchivosTarea
-
-| Código   | Título             |
-|----------|---------------------|
-| [HU_008](HU_008) | Adjuntar Archivos  |
 
 ---
 
 ## 4.2 Requisitos funcionales
 
-| Código | Título                          |
-|--------|----------------------------------|
-| RF01   | Creación de tareas               |
-| RF02   | Asignación de tareas             |
-| RF03   | Definición de fechas             |
-| RF04   | Visualización de tareas          |
-| RF05   | Actualización de tareas          |
-| RF06   | Notificación de tareas           |
-| RF07   | Comentarios en tareas            |
-| RF08   | Adjuntar archivos de tareas      |
-| RF09   | Calendario de tareas             |
-| RF010  | Generación de tareas             |
-| RF011  | Resumen de tareas                |
-| RF012  | Filtrado de tareas               |
-| RF013  | Reasignación de tareas           |
-| RF014  | Finalización de tareas           |
-| RF015  | Gestión de usuarios y tareas     |
+| Código | Título |
+|--------|--------|
+| RF01 | Crear eventos |
+| RF02 | Asignar responsables del evento |
+| RF03 | Definir fecha y hora del evento |
+| RF04 | Visualizar lista de eventos |
+| RF05 | Actualizar eventos |
+| RF06 | Enviar notificaciones |
+| RF07 | Agregar comentarios |
+| RF08 | Adjuntar archivos al evento |
+| RF09 | Mostrar calendario de eventos |
+| RF010 | Generar reportes |
+| RF011 | Resumen general de eventos |
+| RF012 | Filtrar eventos por estado, fecha o responsable |
+| RF013 | Reasignar eventos |
+| RF014 | Finalizar eventos |
+| RF015 | Administrar usuarios y roles |
 
----
