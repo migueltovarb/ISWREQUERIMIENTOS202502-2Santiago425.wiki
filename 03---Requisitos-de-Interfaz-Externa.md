@@ -16,7 +16,7 @@ Las características principales de la interfaz incluyen:
 
 ### Ejemplo de interfaz
 
-
+debo agregarle la imegen de interfaz app
 
 ---
 
