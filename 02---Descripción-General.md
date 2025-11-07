@@ -33,48 +33,65 @@ Sistema -->|Confirmaciones; recordatorios| Asistente
 - **Auditoría básica:** registro de altas/bajas/cambios relevantes.
 flowchart TD
 
-A[Inicio] --> B[Gestión de eventos]
+%% ====== ESTILO ======
+classDef titulo fill:#DFF6FF,stroke:#008CBA,stroke-width:2px,color:#003049,font-weight:bold;
+classDef proceso fill:#ECF0F1,stroke:#555,stroke-width:1px,color:#000;
+classDef final fill:#D1FFD1,stroke:#27AE60,stroke-width:2px,color:#1B5E20,font-weight:bold;
+
+%% ====== INICIO ======
+A([Inicio]):::titulo
+
+%% ====== GESTIÓN DE EVENTOS ======
+A --> B[Gestión de eventos]:::proceso
 B --> B1[Crear evento]
 B --> B2[Editar evento]
 B --> B3[Publicar evento]
 B --> B4[Cancelar evento]
 
-A --> C[Inscripciones]
+%% ====== INSCRIPCIONES ======
+A --> C[Inscripciones]:::proceso
 C --> C1[Formulario de registro]
-C --> C2[Validaciones]
+C --> C2[Validación de datos]
 C --> C3[Cupos y lista de espera]
 
-A --> D[Control de acceso con QR]
+%% ====== CONTROL DE ACCESO (QR) ======
+A --> D[Control de acceso con QR]:::proceso
 D --> D1[Generar código QR único]
 D --> D2[Validar entrada]
-D --> D3[Validar salida]
+D --> D3[Registrar salida]
 
-A --> E[Monitoreo de aforo]
+%% ====== MONITOREO DE AFORO ======
+A --> E[Monitoreo de aforo]:::proceso
 E --> E1[Conteo en tiempo real]
 E --> E2[Alertas por umbrales]
 
-A --> F[Comunicación]
-F --> F1[Confirmaciones]
-F --> F2[Recordatorios]
-F --> F3[Avisos de cambios]
+%% ====== COMUNICACIÓN ======
+A --> F[Comunicación]:::proceso
+F --> F1[Confirmaciones automáticas]
+F --> F2[Recordatorios programados]
+F --> F3[Avisos de cambio del evento]
 
-A --> G[Reportes y analítica]
-G --> G1[Reporte de inscripciones]
+%% ====== REPORTES Y ANALÍTICA ======
+A --> G[Reportes y analítica]:::proceso
+G --> G1[Informe de inscripciones]
 G --> G2[Reporte de asistencia]
-G --> G3[Exportar CSV/PDF]
+G --> G3[Exportar datos CSV/PDF]
 
-A --> H[Gestión de usuarios y roles]
+%% ====== GESTIÓN DE USUARIOS ======
+A --> H[Gestión de usuarios y roles]:::proceso
 H --> H1[Administrador]
 H --> H2[Organizador]
 H --> H3[Validador]
 H --> H4[Asistente]
 
-A --> I[Auditoría]
+%% ====== AUDITORÍA ======
+A --> I[Auditoría]:::proceso
 I --> I1[Registro de altas]
 I --> I2[Registro de bajas]
 I --> I3[Registro de cambios]
 
-I --> Z[Fin]
+%% ====== FIN ======
+I --> Z([Fin]):::final
 
 ---
 
