@@ -11,10 +11,8 @@ La plataforma mostrará una vista principal donde se puedan visualizar los event
 También incluirá botones y paneles que faciliten la navegación entre las diferentes funciones.
 
 **Vista principal del sistema:**
+<img width="1237" height="687" alt="image" src="https://github.com/user-attachments/assets/bd6234d7-51d6-4915-a63e-870e01cad65d" />
 
-aqui va mi imagen no olvidarme 
-
-*aqui.*
 
 ---
 
