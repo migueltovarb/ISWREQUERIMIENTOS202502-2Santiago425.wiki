@@ -1,72 +1,64 @@
-1. INTRODUCCIÓN
+1. Introducción
 1.1 Propósito
 
-El propósito de este documento es describir detalladamente los requisitos funcionales y no funcionales de la Plataforma de Registro y Control de Eventos. Este documento sirve como guía para desarrolladores, administradores y demás interesados, con el fin de asegurar una comprensión clara y precisa del sistema antes, durante y después de su implementación.
-
-El sistema permitirá registrar eventos, gestionar participantes, controlar accesos mediante código QR, monitorear aforo en tiempo real y generar reportes que faciliten la administración de actividades y eventos institucionales o corporativos.
+El propósito de este documento es describir detalladamente los requisitos del software correspondiente a la Plataforma de Registro y Control de Eventos.
+El sistema permitirá registrar eventos, gestionar asistentes, controlar accesos mediante códigos QR, monitorear aforo en tiempo real y generar reportes de seguimiento.
+Este documento proporciona una explicación clara de las funcionalidades y características, garantizando que el producto final cumpla con los objetivos establecidos.
 
 1.2 Convenciones del documento
 
-Para la mejor organización de la documentación, se emplearán las siguientes convenciones:
+Los requisitos se numerarán de la siguiente manera para facilitar su referencia:
 
-Los Requisitos Funcionales se identificarán con el prefijo RF_00X.
+Requisitos Funcionales: RF_00X
 
-Los Requisitos No Funcionales se identificarán con RNF_00X.
+Requisitos No Funcionales: RNF_00X
 
-Los títulos de secciones se presentan utilizando el formato IEEE SRS, en orden jerárquico.
-
-El término usuario se empleará para referirse tanto a organizadores como asistentes del evento, excepto cuando se especifique lo contrario.
+Se emplearán títulos en negrilla y estilo siguiendo la estructura IEEE SRS.
 
 1.3 Audiencia Objetivo y Sugerencias de Lectura
 
 Este documento está dirigido a:
 
-Desarrolladores y equipo de programación
+Desarrolladores
 
 Arquitectos de software
 
 Administradores del sistema
 
-Stakeholders
-
 Usuarios finales
 
-Equipo de pruebas
+Stakeholders del proyecto
 
-Se recomienda a los lectores revisar el documento en orden, iniciando por las secciones de descripción general para obtener contexto, antes de profundizar en las características del sistema y requisitos detallados.
+Se recomienda revisar el contenido en orden jerárquico para facilitar la comprensión del sistema.
 
 1.4 Alcance del Producto
 
-La Plataforma de Registro y Control de Eventos permitirá gestionar de forma eficiente los procesos relacionados con la creación de eventos, inscripción de usuarios, control de acceso mediante códigos QR, monitoreo de aforo, notificaciones y generación de reportes.
+El sistema permitirá:
 
-Las principales funcionalidades del sistema serán:
+Registrar eventos con su respectiva información.
 
-Registro y gestión completa de eventos
+Gestionar asistentes e inscripciones.
 
-Inscripción y control de asistentes
+Generar y validar códigos QR de acceso.
 
-Generación y validación de códigos QR
+Controlar entrada y salida de participantes.
 
-Control de entrada y salida
+Visualizar y monitorear el aforo en tiempo real.
 
-Monitoreo de aforo en tiempo real
+Generar reportes de asistencia y actividad por evento.
 
-Reportes descargables
-
-Notificaciones automáticas
-
-El objetivo del sistema es optimizar completamente la administración de eventos, permitiendo una operación ágil, segura y digitalizada.
+El sistema busca optimizar el control interno de eventos y ofrecer herramientas de seguimiento y gestión eficientes.
 
 1.5 Referencias
 
-Historias de usuario definidas para el sistema
+Historias de usuario
+
+Casos de uso
 
 Requisitos funcionales y no funcionales
 
-Plantilla IEEE para documentos SRS
+Plantilla SRS IEEE
 
-Diagramas de contexto y casos de uso
+Documentación técnica del sistema
 
-Documentación técnica del framework Django
-
-Estándares de accesibilidad WCAG
+Diagramas del proyecto
