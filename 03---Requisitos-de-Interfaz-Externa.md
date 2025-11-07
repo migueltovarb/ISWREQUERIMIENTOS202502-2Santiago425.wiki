@@ -16,8 +16,7 @@ Las características principales de la interfaz incluyen:
 
 ### Ejemplo de interfaz
 
-*(Captura proporcionada en el documento original)*  
-![Interfaz de usuario](inserte_aqui_la_ruta_de_la_imagen_si_es_necesario)
+
 
 ---
 
