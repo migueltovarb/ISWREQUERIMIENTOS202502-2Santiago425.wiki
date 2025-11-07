@@ -32,32 +32,47 @@ Sistema -->|Confirmaciones; recordatorios| Asistente
 - **Gestión de usuarios y roles:** administrador, organizador, validador, asistente.
 - **Auditoría básica:** registro de altas/bajas/cambios relevantes.
 flowchart TD
-    S["Sistema de Gestión de Eventes"]:::root
+    %% ====== ESTILOS ======
+    classDef root fill:#F8FAFC,stroke:#1E293B,stroke-width:2px,color:#0F172A,font-weight:bold,font-size:16px;
+    classDef modulo fill:#FFFFFF,stroke:#CBD5E1,stroke-width:1.5px,color:#1E293B,font-weight:600,padding:10px,font-size:14px;
+    classDef detalle fill:#F1F5F9,stroke:#E2E8F0,stroke-width:1px,color:#475569,font-size:12px,padding:6px;
 
-    S --> M1["Gestión de eventos"]
-    S --> M2["Inscripciones"]
-    S --> M3["Control de acceso con QR"]
-    S --> M4["Monitoreo de aforo"]
-    S --> M5["Comunicación"]
-    S --> M6["Reportes y analítica"]
-    S --> M7["Gestión de usuarios y roles"]
-    S --> M8["Auditoría básica"]
+    %% ====== CABECERA ======
+    ROOT["Plataforma de Registro y Control de Eventos"]:::root
 
-    M1 --> F1["Crear, editar, publicar, cancelar<br>(título, lugar, fechas, aforo...)"]
-    M2 --> F2["Formulario + validación"]
-    M2 --> F3["Cupos y lista de espera"]
-    M3 --> F4["QR único por asistente"]
-    M3 --> F5["Validar entrada/salida"]
-    M4 --> F6["Conteo en tiempo real"]
-    M4 --> F7["Alertas por umbrales"]
-    M5 --> F8["Confirmaciones y recordatorios"]
-    M5 --> F9["Avisos de cambios"]
-    M6 --> F10["Inscripciones, asistencia"]
-    M6 --> F11["Exportar a CSV/PDF"]
-    M7 --> F12["Roles: Admin, Organizador,<br>Validador, Asistente"]
-    M8 --> F13["Registro de altas, bajas, cambios"]
+    %% ====== MÓDULOS PRINCIPALES (alineados verticalmente para estilo dashboard) ======
+    M1["Gestión de eventos"]:::modulo
+    M2["Inscripciones"]:::modulo
+    M3["Control de acceso con QR"]:::modulo
+    M4["Monitoreo de aforo"]:::modulo
+    M5["Comunicación"]:::modulo
+    M6["Reportes y analítica"]:::modulo
+    M7["Gestión de usuarios y roles"]:::modulo
+    M8["Auditoría básica"]:::modulo
 
-    classDef root fill:#0D4A6B,stroke:#000,color:white,font-weight:bold;
+    %% ====== CONEXIÓN DESDE RAÍZ (sin flechas para estilo estático) ======
+    ROOT --- M1
+    ROOT --- M2
+    ROOT --- M3
+    ROOT --- M4
+    ROOT --- M5
+    ROOT --- M6
+    ROOT --- M7
+    ROOT --- M8
+
+    %% ====== DETALLES (subfunciones) ======
+    M1 --> D1["• Crear, editar, publicar, cancelar<br/>• Título, lugar, fechas, aforo, responsable"]:::detalle
+    M2 --> D2["• Formulario con validación<br/>• Cupos limitados + lista de espera"]:::detalle
+    M3 --> D3["• Código QR único por asistente<br/>• Validación de entrada/salida"]:::detalle
+    M4 --> D4["• Conteo en tiempo real<br/>• Alertas por umbrales configurables"]:::detalle
+    M5 --> D5["• Confirmaciones automáticas<br/>• Recordatorios y avisos de cambio"]:::detalle
+    M6 --> D6["• Informes: inscripciones, asistencia<br/>• Exportar a CSV / PDF"]:::detalle
+    M7 --> D7["• Roles: Administrador, Organizador<br/>• Validador, Asistente"]:::detalle
+    M8 --> D8["• Registro de altas, bajas<br/>• Historial de cambios relevantes"]:::detalle
+
+    %% ====== ESTILO VISUAL: sin flechas en detalles (solo conexión visual) ======
+    linkStyle default stroke:#94A3B8,stroke-width:1px,fill:none;
+
 
 ## 2.3 Clases de usuarios y características
 
