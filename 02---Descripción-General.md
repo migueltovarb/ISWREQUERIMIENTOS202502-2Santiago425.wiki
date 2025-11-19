@@ -1,12 +1,10 @@
-# 2. Descripción
-
-Esta sección presenta una visión integral de la **Plataforma de Registro y Control de Eventos**, definiendo su contexto, funciones, actores, entorno de operación, restricciones, documentación prevista y supuestos de funcionamiento.
-
----
+# 2. Descripción general
 
 ## 2.1 Perspectiva del producto
 
-La plataforma se concibe como un sistema web centralizado que permite a los **organizadores** crear y administrar eventos, a los **asistentes** inscribirse y acceder mediante **códigos QR**, y a los **validadores** controlar entradas/salidas y **aforo en tiempo real**. Provee tableros de seguimiento y **reportes** para la **administración**.
+La **Plataforma de Registro y Control de Eventos** se concibe como un sistema web centralizado que permite gestionar de forma integral todas las actividades asociadas a un evento. El sistema está orientado tanto a organizadores como asistentes y validadores, brindando herramientas para registrar eventos, controlar accesos mediante códigos QR, administrar inscripciones, monitorear el aforo en tiempo real y generar reportes de seguimiento.
+
+El producto se integra como una solución digital que mejora los procesos tradicionales de control manual, optimizando tiempos, reduciendo errores y permitiendo una supervisión más clara mediante tableros e indicadores. La plataforma facilita la comunicación entre organizadores y asistentes, asegura la validación correcta de entrada/salida y ofrece trazabilidad completa mediante auditoría básica.
 
 ### Diagrama de contexto del sistema
 ~~~mermaid
@@ -23,69 +21,115 @@ Sistema -->|Confirmaciones; recordatorios| Asistente
 
 ## 2.2 Funciones del producto
 
-- **Gestión de eventos:** crear, editar, publicar y cancelar eventos (título, descripción, fechas/horarios, lugar, aforo, responsable).
-- **Inscripciones:** formularios de registro con validaciones, cupos limitados y listas de espera.
-- **Control de acceso con QR:** generación de código único por asistente; validación de entrada/salida.
-- **Monitoreo de aforo:** conteo en tiempo real y **alertas por umbrales** configurables.
-- **Comunicación:** confirmaciones, recordatorios y avisos de cambio por correo/notificación interna.
-- **Reportes y analítica:** inscripciones, asistencia, cumplimiento, exportación **CSV/PDF**.
-- **Gestión de usuarios y roles:** administrador, organizador, validador, asistente.
-- **Auditoría básica:** registro de altas/bajas/cambios relevantes.
-<img width="921" height="592" alt="image" src="https://github.com/user-attachments/assets/182a9ba4-be80-4cdc-bdb0-3336e916dcb9" />
+El sistema ofrece las siguientes funciones principales, orientadas a gestionar eventos de manera eficiente:
 
+- **Gestión de eventos:** crear, editar, publicar y cancelar eventos (título, descripción, fechas, horarios, lugar, aforo y responsable).
+- **Inscripciones:** formularios de registro con validación de datos, cupos limitados y listas de espera automáticas.
+- **Control de acceso con QR:** generación de códigos QR únicos por asistente, validación de entrada/salida mediante escáner.
+- **Monitoreo de aforo:** conteo en tiempo real, métricas visuales y alertas configurables por umbrales.
+- **Comunicación:** envío automático de confirmaciones, recordatorios, avisos de cambio y notificaciones internas.
+- **Reportes y analítica:** reportes de inscripciones, asistencia, cumplimiento, métricas y exportación a formatos CSV/PDF.
+- **Gestión de usuarios y roles:** administración de perfiles como administrador, organizador, validador y asistente.
+- **Auditoría básica:** registro de acciones importantes (altas, bajas, cambios relevantes).
+
+### Diagrama de flujo – Funciones del producto
+~~~mermaid
+flowchart TD
+
+A[Inicio] --> B[Gestión de eventos]
+B --> B1[Crear evento]
+B --> B2[Editar evento]
+B --> B3[Publicar evento]
+B --> B4[Cancelar evento]
+
+A --> C[Inscripciones]
+C --> C1[Formulario de registro]
+C --> C2[Validaciones]
+C --> C3[Cupos y lista de espera]
+
+A --> D[Control de acceso con QR]
+D --> D1[Generar código QR único]
+D --> D2[Validar entrada]
+D --> D3[Validar salida]
+
+A --> E[Monitoreo de aforo]
+E --> E1[Conteo en tiempo real]
+E --> E2[Alertas por umbrales]
+
+A --> F[Comunicación]
+F --> F1[Confirmaciones]
+F --> F2[Recordatorios]
+F --> F3[Avisos de cambios]
+
+A --> G[Reportes y analítica]
+G --> G1[Reporte de inscripciones]
+G --> G2[Reporte de asistencia]
+G --> G3[Exportar CSV/PDF]
+
+A --> H[Gestión de usuarios y roles]
+H --> H1[Administrador]
+H --> H2[Organizador]
+H --> H3[Validador]
+H --> H4[Asistente]
+
+A --> I[Auditoría]
+I --> I1[Registro de altas]
+I --> I2[Registro de bajas]
+I --> I3[Registro de cambios]
+
+I --> Z[Fin]
+~~~
+
+---
 
 ## 2.3 Clases de usuarios y características
 
-| **Actor**          | **Características / Funciones principales**                                                                 |
-|--------------------|-------------------------------------------------------------------------------------------------------------|
-| **Administrador**  | Gestiona usuarios/roles, configura parámetros globales, atiende incidencias y revisa auditoría.            |
-| **Organizador**    | Crea/edita eventos, define aforo y horarios, consulta inscripciones, descarga reportes, envía avisos.      |
-| **Validador**      | Escanea QR, registra **entrada/salida**, observa aforo en tiempo real, reporta incidencias en acceso.      |
-| **Asistente**      | Se inscribe al evento, recibe su **QR**, consulta detalles y notificaciones, gestiona su asistencia.       |
-| **Sistema**        | Genera QR, valida accesos, envía notificaciones, calcula métricas y produce reportes.                      |
+| Tipo de usuario      | Descripción / Funciones principales |
+|----------------------|-------------------------------------|
+| **Administrador**    | Gestiona usuarios, roles, permisos; supervisa reportes y auditorías. |
+| **Organizador**      | Crea, edita y administra eventos; consulta inscripciones y reportes. |
+| **Validador**        | Escanea códigos QR, valida entrada/salida y supervisa aforo. |
+| **Asistente**        | Se inscribe a eventos, recibe su código QR y consulta información. |
 
 ---
 
 ## 2.4 Entorno operativo
 
-| **Hardware**            | **Sistema / Software**                                                                                         |
-|-------------------------|-----------------------------------------------------------------------------------------------------------------|
-| **PC / Portátil**       | Windows 10/11 o Linux; navegador actualizado (**Chrome/Edge/Firefox**).                                        |
-| **Dispositivo móvil**   | Android/iOS con navegador moderno y **cámara** funcional para lectura de QR.                                   |
-| **Tablet**              | Acceso web responsivo con las mismas capacidades de validación e interfaz.                                     |
-| **Servidor (backend)**  | Entorno Linux o equivalente con soporte para **Python/Django**, **Base de datos SQL** y **TLS (HTTPS)**.       |
+El sistema funciona como aplicación web y requiere:
+- Navegadores modernos (Chrome, Edge, Firefox).
+- Dispositivos compatibles: computadoras, tablets y móviles.
+- Sistemas operativos: Windows, Linux, Android, iOS.
+- Conexión a internet estable para sincronización.
+- Lector QR o cámara disponible para validación de accesos.
 
 ---
 
 ## 2.5 Restricciones de diseño
 
-- **Tecnologías objetivo:** Python (**Django**) para backend; HTML/CSS/JS para frontend; **SQL** como base de datos.
-- **Web-first:** operación 100% vía navegador; **UI responsiva** (móvil/desktop).
-- **Seguridad:** transporte **HTTPS**, gestión de sesiones, roles/permisos; registro de eventos críticos (auditoría básica).
-- **Compatibilidad:** navegadores modernos (últimas dos versiones).
-- **Exportación:** reportes descargables en **CSV** y **PDF**.
-- **Escalabilidad razonable:** soporte para picos de consulta y validación de accesos en tiempo real durante eventos.
+- La plataforma debe desarrollarse en **Python** utilizando **Django**.
+- La base de datos debe ser **SQL** (MySQL, PostgreSQL o SQLite).
+- Debe ser **responsive**, adaptable a dispositivos móviles.
+- Integración obligatoria con módulos de códigos QR.
+- Uso de HTTPS para garantizar seguridad en transmisión de datos.
 
 ---
 
 ## 2.6 Documentación para el usuario
 
-- **Manual de usuario (organizadores/validadores/asistentes)** con flujos paso a paso.
-- **Guía rápida** de creación de eventos, inscripción y validación de QR.
-- **Tutoriales breves** (capturas o video) para tareas frecuentes.
-- **FAQ** con resolución de incidencias comunes (QR inválido, recuperación de confirmación, cambio de horario, etc.).
+La plataforma contará con:
+- **Manual de usuario** detallado sobre funciones principales.
+- **Guía rápida** para organizadores, validadores y asistentes.
+- **Tutoriales** en video para inscripción, validación y panel de control.
+- Sección de **preguntas frecuentes (FAQ)** dentro del sistema.
 
 ---
 
 ## 2.7 Supuestos y dependencias
 
-- Los usuarios disponen de **conexión a Internet** estable durante inscripciones y validaciones.
-- Los validadores cuentan con **cámara** funcional (móvil o webcam) para escanear QR.
-- La organización provee un **servidor** con certificado TLS válido y **base de datos** operativa.
-- Los organizadores mantienen actualizada la información (cupos, horarios, ubicaciones).
-- Los navegadores de los usuarios están **actualizados** para garantizar compatibilidad y seguridad.
-- Dependencias externas: servicio de **correo**/notificaciones y librería de **códigos QR** integradas correctamente.
-
----
+- Los usuarios cuentan con acceso a internet y dispositivos compatibles.
+- Los lectores QR o cámaras funcionarán correctamente.
+- Las actualizaciones del navegador serán compatibles con la plataforma.
+- La integración del módulo de autenticación funcionará sin conflictos.
+- El servidor y la base de datos se mantendrán activos y operativos.
 
 
