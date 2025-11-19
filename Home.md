@@ -43,7 +43,7 @@ Con esto se busca ofrecer una solución confiable y eficiente que mejore la gest
 
 
 ## Autor
-**Santiago Alejandro Campoverde Obando*  
+*Santiago Alejandro Campoverde Obando*  
 **Email:** santiago.campoverde@campusucc.edu.co
 
 ---
