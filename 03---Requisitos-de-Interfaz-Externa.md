@@ -18,16 +18,7 @@ Las principales vistas incluyen:
 - **Reportes y analítica:** gráficos y tablas descargables sobre asistencia, aforo y actividad.
 - **Gestión de usuarios y roles:** administración de cuentas, permisos y perfiles.
 
-### Diagrama de interfaz del usuario
-~~~mermaid
-flowchart LR
-UsuarioGeneral -->|Interacción con UI web responsiva| UI[Interfaz Web]
-UI -->|Gestión de eventos| Eventos
-UI -->|Inscripciones y formularios| Inscripciones
-UI -->|Escaneo y validación QR| ValidacionQR
-UI -->|Reportes y métricas| Reportes
-UI -->|Gestión de usuarios| Usuarios
-~~~
+<img width="1912" height="1079" alt="image" src="https://github.com/user-attachments/assets/5e65ec22-298e-4d2d-8fe3-8414ed93126e" />
 
 ---
 
